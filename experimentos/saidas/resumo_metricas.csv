@@ -1,0 +1,15 @@
+Metrica,Valor
+Encoding Produtos (Legado sem dict),70.0%
+Encoding Produtos (Legado TRADUCOES_BR),70.0%
+Encoding Produtos (UTF-8 padronizado),0.0%
+Encoding Compras (Legado sem dict),94.68%
+Encoding Compras (Legado TRADUCOES_BR),94.68%
+Encoding Compras (UTF-8 padronizado),0.0%
+Pedidos perdidos no INNER JOIN legado,39.83%
+Faturamento perdido no INNER JOIN legado,40.0%
+MAE Teste (15d) - Regressão Linear,R$ 132.18
+MAE Teste (15d) - Baseline Média,R$ 197.7
+MAE Teste (15d) - Baseline Dia Anterior,R$ 228.85
+"Tendência Queda - MAE sem max(0, y_hat)",R$ 137.52
+"Tendência Queda - MAE com max(0, y_hat)",R$ 32.95
+Tendência Queda - Redução de MAE,76.04%

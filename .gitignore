@@ -1,0 +1,29 @@
+# Segredos e variáveis de ambiente (NUNCA versionar)
+.env
+.env.*
+!.env.example
+
+# Ambientes virtuais e caches Python
+venv/
+.venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Artefatos locais do pipeline, bancos e saídas temporárias
+RawData/
+data/
+saidas_teste_local/
+saidas_producao/
+*.sqlite
+*.db
+*.pdf
+*.log
+
+# IDEs e sistema operacional
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

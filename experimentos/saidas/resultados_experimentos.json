@@ -1,0 +1,155 @@
+{
+  "parametros_gerador": {
+    "seed": 42,
+    "n_dias_principal": 90,
+    "n_dias_teste": 15,
+    "catalogo_produtos_validos": 30,
+    "produtos_corrompidos_injetados": 2,
+    "compras_validas_geradas": 2295,
+    "compras_corrompidas_injetadas": 3,
+    "vendas_identificadas_cpf": 1381,
+    "vendas_anonimas_sem_cpf": 914,
+    "distribuicao_vendas_dia": "Poisson((18.0 + 0.15*t) * s_t), s_t=1.18 sex/sab, 1.0 demais",
+    "distribuicao_itens_venda": "min(10, 1 + Poisson(2.2))",
+    "tempo_geracao_bronze_s": 0.5237
+  },
+  "encoding_antes_depois": {
+    "produtos_total": 30,
+    "produtos_erros_legado_sem_dict": 21,
+    "produtos_taxa_erro_legado_sem_dict_pct": 70.0,
+    "produtos_erros_legado_com_dict": 21,
+    "produtos_taxa_erro_legado_com_dict_pct": 70.0,
+    "produtos_erros_utf8": 0,
+    "produtos_taxa_erro_utf8_pct": 0.0,
+    "compras_total": 2295,
+    "compras_erros_legado_sem_dict": 2173,
+    "compras_taxa_erro_legado_sem_dict_pct": 94.68,
+    "compras_erros_legado_com_dict": 2173,
+    "compras_taxa_erro_legado_com_dict_pct": 94.68,
+    "compras_erros_utf8": 0,
+    "compras_taxa_erro_utf8_pct": 0.0,
+    "exemplos_mojibake": [
+      {
+        "original": "Água Mineral com Gás 500ml",
+        "legado_macroman": "¡gua Mineral com G·s 500ml"
+      },
+      {
+        "original": "Picolé de Limão",
+        "legado_macroman": "PicolÈ de Lim„o"
+      },
+      {
+        "original": "Açúcar Cristal 1kg",
+        "legado_macroman": "AÁ˙car Cristal 1kg"
+      },
+      {
+        "original": "Café Torrado e Moído 500g",
+        "legado_macroman": "CafÈ Torrado e MoÌdo 500g"
+      },
+      {
+        "original": "Pão de Queijo Congelado 400g",
+        "legado_macroman": "P„o de Queijo Congelado 400g"
+      }
+    ]
+  },
+  "pipeline_e_integridade": {
+    "modo_execucao": "local (Python/Regex + SQLite espelho MySQL)",
+    "bronze_produtos_arquivos": 32,
+    "silver_produtos_validos": 30,
+    "silver_produtos_descartados": 2,
+    "bronze_compras_arquivos": 2298,
+    "silver_compras_validas": 2295,
+    "silver_compras_descartadas": 3,
+    "gold_customers_unicos_hash": 345,
+    "gold_products": 30,
+    "gold_orders": 2295,
+    "gold_orderdetails_linhas": 7054,
+    "gold_orderdetails_unidades": 7392,
+    "cpfs_em_claro_na_prata": 0,
+    "idempotencia_3_execucoes_ok": true,
+    "snapshots_idempotencia": [
+      {
+        "execucao": 1,
+        "products_count": 30,
+        "orders_count": 2295,
+        "customers_count": 345,
+        "orderdetails_rows": 7054,
+        "orderdetails_sum_qtordered": 7392
+      },
+      {
+        "execucao": 2,
+        "products_count": 30,
+        "orders_count": 2295,
+        "customers_count": 345,
+        "orderdetails_rows": 7054,
+        "orderdetails_sum_qtordered": 7392
+      },
+      {
+        "execucao": 3,
+        "products_count": 30,
+        "orders_count": 2295,
+        "customers_count": 345,
+        "orderdetails_rows": 7054,
+        "orderdetails_sum_qtordered": 7392
+      }
+    ],
+    "inner_join_legado_pedidos": 1381,
+    "inner_join_legado_faturamento": 36819.81,
+    "left_join_refatorado_pedidos": 2295,
+    "left_join_refatorado_faturamento": 61368.55,
+    "pedidos_perdidos_inner_join_pct": 39.83,
+    "faturamento_perdido_inner_join_pct": 40.0,
+    "tempo_bronze_para_silver_s": 0.2136,
+    "tempo_silver_para_gold_1a_carga_s": 0.36,
+    "tempo_silver_para_gold_media_3_cargas_s": 0.3432,
+    "tempo_consulta_dql_agregada_s": 0.0026
+  },
+  "experimentos_ml": {
+    "cenario_1_split_temporal": {
+      "n_dias_total": 90,
+      "n_dias_treino": 75,
+      "n_dias_teste": 15,
+      "coef_angular_beta1": 4.542,
+      "intercepto_beta0": 483.56,
+      "r2_treino": 0.2364,
+      "regressao_linear_teste": {
+        "MAE": 132.18,
+        "RMSE": 161.37,
+        "MAPE_pct": 17.39,
+        "R2": -0.0252
+      },
+      "baseline_media_teste": {
+        "MAE": 197.7,
+        "RMSE": 241.59,
+        "MAPE_pct": 21.71,
+        "R2": -1.298
+      },
+      "baseline_dia_anterior_teste": {
+        "MAE": 228.85,
+        "RMSE": 250.51,
+        "MAPE_pct": 29.04,
+        "R2": -1.4708
+      },
+      "tempo_treino_avaliacao_ml_s": 0.0195
+    },
+    "cenario_2_tendencia_queda": {
+      "n_dias_total": 45,
+      "n_dias_treino": 30,
+      "n_dias_teste": 15,
+      "coef_angular_beta1": -17.7536,
+      "intercepto_beta0": 553.99,
+      "qtd_previsoes_negativas_brutas": 13,
+      "menor_previsao_bruta_rs": -227.17,
+      "mae_sem_correcao_rs": 137.52,
+      "mae_com_max0_rs": 32.95,
+      "reducao_mae_pct": 76.04,
+      "rmse_sem_correcao_rs": 154.14,
+      "rmse_com_max0_rs": 36.52,
+      "reducao_rmse_pct": 76.31
+    }
+  },
+  "figuras_geradas": [
+    "fig1_erros_encoding_e_integridade.png",
+    "fig2_split_temporal_regressao_vs_baselines.png",
+    "fig3_tendencia_queda_max_zero.png"
+  ]
+}
