@@ -700,7 +700,7 @@ def gerar_graficos_sbc(enc: dict, pipe: dict, ml: dict, dados_plot: dict, pasta_
     
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.5, 4.4), dpi=300)
 
-    categorias = ["Produtos\n(BcodeSample)", "Compras\n(Purchase)"]
+    categorias = ["Produtos", "Compras"]
     x = np.arange(len(categorias))
     largura = 0.25
 
@@ -708,9 +708,9 @@ def gerar_graficos_sbc(enc: dict, pipe: dict, ml: dict, dados_plot: dict, pasta_
     v_com_dict = [enc["produtos_taxa_erro_legado_com_dict_pct"], enc["compras_taxa_erro_legado_com_dict_pct"]]
     v_utf8 = [enc["produtos_taxa_erro_utf8_pct"], enc["compras_taxa_erro_utf8_pct"]]
 
-    b1 = ax1.bar(x - largura, v_sem_dict, largura, label="Legado (sem dicionário)", color="#c0392b", edgecolor="#333")
-    b2 = ax1.bar(x, v_com_dict, largura, label="Legado (com TRADUCOES_BR)", color="#e67e22", edgecolor="#333")
-    b3 = ax1.bar(x + largura, v_utf8, largura, label="Refatorado (UTF-8 fim a fim)", color="#1f618d", edgecolor="#333")
+    b1 = ax1.bar(x - largura, v_sem_dict, largura, label="Heterogêneo (sem dicionário)", color="#c0392b", edgecolor="#333")
+    b2 = ax1.bar(x, v_com_dict, largura, label="Heterogêneo (com dicionário)", color="#e67e22", edgecolor="#333")
+    b3 = ax1.bar(x + largura, v_utf8, largura, label="Padronizado (UTF-8 fim a fim)", color="#1f618d", edgecolor="#333")
 
     for barras in (b1, b2, b3):
         for bar in barras:
@@ -726,7 +726,7 @@ def gerar_graficos_sbc(enc: dict, pipe: dict, ml: dict, dados_plot: dict, pasta_
                 fontweight="bold",
             )
 
-    ax1.set_title("(a) Taxa de registros com erro de encoding")
+    ax1.set_title("(a) Taxa de registros com erro de codificação")
     ax1.set_ylabel("Registros corrompidos (%)")
     ax1.set_xticks(x)
     ax1.set_xticklabels(categorias)
@@ -738,7 +738,7 @@ def gerar_graficos_sbc(enc: dict, pipe: dict, ml: dict, dados_plot: dict, pasta_
     ax1.legend(frameon=True, facecolor="white", edgecolor="#cccccc", fontsize=8.5, loc="upper left")
 
     
-    metodos_join = ["INNER JOIN\n(Legado)", "LEFT JOIN +\nOrderNumber (Novo)"]
+    metodos_join = ["INNER JOIN\n(por cliente)", "LEFT JOIN\n(por nº do pedido)"]
     pct_pedidos = [
         100.0 * pipe["inner_join_legado_pedidos"] / pipe["left_join_refatorado_pedidos"],
         100.0,
